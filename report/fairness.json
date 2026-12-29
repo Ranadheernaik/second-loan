@@ -1,0 +1,93 @@
+{
+ "n": 4000,
+ "fields_read": [
+  "amount",
+  "declared_income",
+  "disbursed_on",
+  "history",
+  "max_days_late",
+  "profile",
+  "request",
+  "status",
+  "tenure_months"
+ ],
+ "prohibited_or_group_fields_read": [],
+ "decisions_changed_when_age_and_city_tier_are_swapped": 0,
+ "comparisons": 10000,
+ "gaps": {
+  "raw": {
+   "women compared with men": {
+    "points": -1.9893325446497794,
+    "low": -4.663209714434906,
+    "high": 0.6845446251353468
+   },
+   "South compared with North": {
+    "points": -1.3676383822481362,
+    "low": -4.369628197130358,
+    "high": 1.6343514326340864
+   },
+   "East compared with North": {
+    "points": -0.45569410112228004,
+    "low": -3.5186108148208204,
+    "high": 2.6072226125762605
+   },
+   "West compared with North": {
+    "points": -0.2140244253070388,
+    "low": -3.204704765870424,
+    "high": 2.7766559152563466
+   }
+  },
+  "same_risk": {
+   "women compared with men": {
+    "points": 1.034645505721946,
+    "low": -1.1857194455182203,
+    "high": 3.2550104569621126
+   },
+   "South compared with North": {
+    "points": -0.4819195447921135,
+    "low": -2.91472077741175,
+    "high": 1.9508816878275228
+   },
+   "East compared with North": {
+    "points": 2.3568169682692415,
+    "low": -0.13009334317695062,
+    "high": 4.843727279715434
+   },
+   "West compared with North": {
+    "points": 0.8889488983576317,
+    "low": -1.5278845193216,
+    "high": 3.3057823160368636
+   }
+  },
+  "same_risk_and_need": {
+   "women compared with men": {
+    "points": 0.7452318892701041,
+    "low": -0.4508301925015907,
+    "high": 1.941293971041799
+   },
+   "South compared with North": {
+    "points": 0.6139526723204899,
+    "low": -0.6960130509030097,
+    "high": 1.9239183955439894
+   },
+   "East compared with North": {
+    "points": 0.44172396281503695,
+    "low": -0.9574511172792587,
+    "high": 1.8408990429093324
+   },
+   "West compared with North": {
+    "points": 1.1645347348222101,
+    "low": -0.1554834170733252,
+    "high": 2.4845528867177453
+   }
+  }
+ },
+ "share_of_request_offered_when_they_could_repay_it_all": {
+  "woman": 0.7188220790065818,
+  "man": 0.7194201714539211,
+  "North": 0.7271562105678329,
+  "South": 0.7070901870620034,
+  "East": 0.7211845427791949,
+  "West": 0.7210885221198408
+ }
+}

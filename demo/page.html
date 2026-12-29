@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>The Second Loan</title>
+<style>
+body{font:17px/1.5 system-ui,"Noto Sans Devanagari","Nirmala UI",sans-serif;margin:0;background:#f4f6f3;color:#1c2b26}
+main{max-width:1040px;margin:0 auto;padding:28px 24px}h1{font-size:26px;margin:0}p.s{margin:4px 0 20px;color:#55645e}
+.g{display:grid;grid-template-columns:340px 1fr;gap:28px}@media(max-width:800px){.g{grid-template-columns:1fr}}
+label{display:block;margin:0 0 12px;font-size:15px}input,select,button{font:inherit;width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid #b9c4be;border-radius:6px;background:#fff}
+label.c{display:flex;gap:8px;align-items:center}label.c input{width:auto}
+.b{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}.b button{width:auto;cursor:pointer}.b button.on{background:#0b6e4f;color:#fff;border-color:#0b6e4f}
+#amt{font-size:46px;font-weight:700;line-height:1.1}.r{background:#fff;border-radius:10px;padding:24px}
+.r p{margin:16px 0;font-size:19px}.n{color:#55645e;font-size:15px!important;border-top:1px solid #dde3df;padding-top:14px}
+</style><main><h1>The Second Loan</h1><p class="s">Every borrower here is invented. Pick one, or change the numbers.</p>
+<div class="b" id="b"></div><div class="g"><form id="f">
+<label>Last loan repaid (Rs)<input name="last" type="number" min="500" step="500"></label>
+<label>Loans repaid so far<select name="n"><option>1<option>2<option>3</select></label>
+<label>Days late on the last loan<input name="late" type="number" min="0"></label>
+<label>Monthly income (Rs)<input name="inc" type="number" min="0" step="500"></label>
+<label>Asks for (Rs)<input name="ask" type="number" min="500" step="500"></label>
+<label>For how many months<input name="ten" type="number" min="1" max="24"></label>
+<label class="c"><input name="act" type="checkbox">Still repaying another loan</label></form>
+<div class="r"><div id="amt"></div><div id="ten"></div><p id="en"></p><p id="hi" lang="hi"></p><p class="n" id="n"></p></div></div></main>
+<script>
+const P={'Asha: clean, big step':[5000,1,0,22000,15000,6,0],'Ravi: three good loans':[15000,3,1,38000,22000,6,0],'Meena: paid 18 days late':[3000,1,18,12000,10000,4,0],
+'Imran: loan still open':[8000,2,0,24000,20000,6,1],'Kavita: small income':[9000,1,0,12000,24000,3,0]},F=document.getElementById('f'),K=['last','n','late','inc','ask','ten','act'];
+const $=i=>document.getElementById(i),rs=x=>'Rs '+Math.round(x).toLocaleString('en-IN');
+for(const k in P){const b=document.createElement('button');b.textContent=k;b.onclick=()=>{K.forEach((n,i)=>n=='act'?F[n].checked=!!P[k][i]:F[n].value=P[k][i]);[...$('b').children].forEach(c=>c.classList.toggle('on',c==b));go()};$('b').append(b)}
+async function go(){const v=n=>+F[n].value,h=[];for(let i=v('n');i>0;i--){h.push({amount:Math.max(500,Math.round(v('last')*Math.pow(.65,i-1)/500)*500),tenure_months:4,disbursed_on:(2026-i)+'-03-01',closed_on:(2026-i)+'-07-01',max_days_late:i==1?v('late'):0,status:'closed'})}
+if(F.act.checked)h.push({amount:v('last'),tenure_months:6,disbursed_on:'2026-10-01',closed_on:null,max_days_late:0,status:'active'});
+if(!v('last')||!v('ask')||!v('ten'))return;
+const r=await(await fetch('/',{method:'POST',body:JSON.stringify({case_id:'demo',profile:{age_band:'25-34',city_tier:2,months_on_app:12,declared_income:v('inc')},history:h,request:{amount:v('ask'),tenure_months:v('ten')}})})).json();
+$('amt').textContent=r.amount?rs(r.amount):'No loan now';$('ten').textContent=r.amount?`over ${r.tenure} months, about ${rs(r.amount/r.tenure)} a month before interest`:'';$('en').textContent=r.en;$('hi').textContent=r.hi;
+$('n').textContent=`The usual "double the last loan" rule would lend ${rs(r.ladder)}. Estimated chance of default on a loan like the last one: ${(100*r.risk).toFixed(1)}%.`}
+F.oninput=()=>{[...$('b').children].forEach(c=>c.classList.remove('on'));go()};$('b').children[0].click();
+</script></html>
