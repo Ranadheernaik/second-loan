@@ -1,0 +1,74 @@
+{
+ "borrowers": 1200,
+ "markets": 120,
+ "bands": {
+  "Under 10% default": {
+   "n": 34,
+   "scores": {
+    "Decline everyone": 71.31115272168044,
+    "Risk-based grades": 57.82647629502167,
+    "No extra caution": 73.92488744783354,
+    "Same caution for everyone": 73.451389756103,
+    "Caution eases with record (shipped)": 73.59282374245143
+   }
+  },
+  "10% to 20%": {
+   "n": 27,
+   "scores": {
+    "Decline everyone": 83.9553400073819,
+    "Risk-based grades": 65.5031948265558,
+    "No extra caution": 82.38262918640729,
+    "Same caution for everyone": 84.65481713258787,
+    "Caution eases with record (shipped)": 84.01728190655557
+   }
+  },
+  "Over 20%": {
+   "n": 59,
+   "scores": {
+    "Decline everyone": 91.39340294112522,
+    "Risk-based grades": 65.94909126354118,
+    "No extra caution": 80.1431400494301,
+    "Same caution for everyone": 87.55291688531399,
+    "Caution eases with record (shipped)": 86.07874579251718
+   }
+  }
+ },
+ "halves": {
+  "markets_1_to_60": {
+   "Decline everyone": 82.24939564106243,
+   "Risk-based grades": 62.48903742968464,
+   "No extra caution": 78.10616455779838,
+   "Same caution for everyone": 81.57578269112845,
+   "Caution eases with record (shipped)": 80.8498892090768
+  },
+  "markets_61_to_120": {
+   "Decline everyone": 85.81034012998475,
+   "Risk-based grades": 64.60567655192656,
+   "No extra caution": 79.66420917846351,
+   "Same caution for everyone": 84.23504081755317,
+   "Caution eases with record (shipped)": 83.30458779890428
+  }
+ },
+ "worst_against_declining": {
+  "Decline everyone": 0.0,
+  "Risk-based grades": -34.3859743490612,
+  "No extra caution": -22.66594947134861,
+  "Same caution for everyone": -11.897799667176542,
+  "Caution eases with record (shipped)": -13.997814795515282
+ },
+ "offered": {
+  "Decline everyone": 0.0,
+  "Risk-based grades": 0.5558333333333333,
+  "No extra caution": 0.7866666666666666,
+  "Same caution for everyone": 0.7858333333333334,
+  "Caution eases with record (shipped)": 0.7866666666666666
+ },
+ "size": {
+  "Decline everyone": 0.0,
+  "Risk-based grades": 0.37257125411605646,
+  "No extra caution": 0.3746516344287677,
+  "Same caution for everyone": 0.30326449615107837,
+  "Caution eases with record (shipped)": 0.32034803846740956
+ },
+ "beats_ladder_in": 120
+}

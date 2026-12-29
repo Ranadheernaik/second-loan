@@ -23,13 +23,20 @@ def facts(b):
     active = [l for l in hist if l['status'] == 'active']
     last = closed[-1]
     late_all = max(int(l.get('max_days_late') or 0) for l in hist)
-    # A late payment two or more loans ago counts half if later loans were cleaner.
-    late = max(max(int(l.get('max_days_late') or 0) for l in closed[-1:] + active), 0.5 * late_all)
+    # A late payment counts half as much for every on-time loan repaid after it. This is our judgment, not a finding.
+    since, streak, unbroken, late = 0, 0, True, max([int(l.get('max_days_late') or 0) for l in active] or [0])
+    for l in reversed(closed):
+        d = int(l.get('max_days_late') or 0)
+        late = max(late, d * 0.5 ** since)
+        unbroken = unbroken and d <= 2
+        since += d <= 2                      # on-time loans repaid after the one we look at next
+        streak += unbroken                   # on-time loans in a row up to today
     good = [l['amount'] for l in closed if int(l.get('max_days_late') or 0) < 30]
     return dict(ask=float(b['request']['amount']), tenure=int(b['request']['tenure_months']),
                 income=float(b['profile'].get('declared_income') or 0),
                 last=float(last['amount']), proven=float(max(good) if good else 0.5 * last['amount']),
-                late=late, late_all=late_all, n_closed=len(closed), active=bool(active),
+                late=late, late_all=late_all,
+                n_clean=streak, n_closed=len(closed), active=bool(active),
                 owed=float(sum(l['amount'] for l in active)),
                 paid=sum(int(l['tenure_months']) for l in closed),
                 written_off=any(l['status'] == 'written_off' for l in hist))

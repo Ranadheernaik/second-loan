@@ -17,7 +17,8 @@ def rs(x):
     return ','.join(parts + [tail])
 
 
-def main_reason(f, amount):
+def what_if(f):
+    """Rerun the policy with one fact changed at a time. Returns [(name, offer after the change)]."""
     tests = []
     if f['written_off']:
         tests.append(('written_off', dict(written_off=False)))
@@ -29,19 +30,21 @@ def main_reason(f, amount):
         tests.append(('no_income', dict(income=22000.0)))
     else:
         tests.append(('income', dict(income=2 * f['income'])))
-    tests.append(('record', dict(proven=2 * f['proven'], last=2 * f['last'], paid=2 * f['paid'], n_closed=f['n_closed'] + 1)))
-    best, gain = None, amount
-    for name, change in tests:
-        x = choose_amount({**f, **change})['amount']
-        if x > gain:
-            best, gain = name, x
-    if best:
-        return best
+    tests.append(('record', dict(proven=2 * f['proven'], last=2 * f['last'], paid=2 * f['paid'],
+                                 n_closed=f['n_closed'] + 1, n_clean=f['n_clean'] + 1)))
+    return [(name, choose_amount({**f, **change})['amount']) for name, change in tests]
+
+
+def main_reason(f, amount, changes=None):
+    changes = what_if(f) if changes is None else changes
+    name, x = max(changes, key=lambda c: c[1])      # ties go to the more serious fact, which is listed first
+    if x > amount:
+        return name
     # Several things hold the offer back together: name the most serious one present.
-    return tests[0][0] if tests[0][0] in ('written_off', 'active', 'late', 'no_income') else 'record'
+    return changes[0][0] if changes[0][0] != 'income' else 'record'
 
 
-def explain(f, amount, tenure):
+def explain(f, amount, tenure, changes=None):
     a, q = rs(amount), rs(f['ask'])
     days, n = int(f['late_all']), f['n_closed']
     if amount >= f['ask']:
@@ -71,7 +74,7 @@ def explain(f, amount, tenure):
         late_hi = 'दोबारा आवेदन करने से पहले अपने बाकी लोन और बिल तय तारीख तक चुकाएँ, और अगर देरी के दिन गलत दर्ज लगें तो हमें बताएँ।'
         rec_en = 'You can apply again for an amount closer to what you have repaid before.'
         rec_hi = 'आप पहले चुकाई गई राशि के आसपास की रकम के लिए दोबारा आवेदन कर सकते हैं।'
-    r = main_reason(f, amount)
+    r = main_reason(f, amount, changes)
     en, hi = {
         'written_off': (
             ['The main reason is that one of your earlier loans is recorded as not fully repaid.',

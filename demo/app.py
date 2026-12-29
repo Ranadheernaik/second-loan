@@ -4,9 +4,9 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from run import decide
-from second_loan.policy import ladder
-from second_loan.risk import default_chance, facts
+from run import decide_full
+from second_loan.policy import curve, ladder
+from second_loan.risk import facts
 
 PAGE = (Path(__file__).resolve().parent / 'page.html').read_text(encoding='utf-8')
 
@@ -22,10 +22,10 @@ class H(BaseHTTPRequestHandler):
 
     def do_POST(self):
         b = json.loads(self.rfile.read(int(self.headers['Content-Length'])))
-        amount, tenure, en, hi = decide(b)
+        (amount, tenure, en, hi), d = decide_full(b)
         f = facts(b)
         self.send(json.dumps(dict(amount=amount, tenure=tenure, en=en, hi=hi, ladder=ladder(f), ask=f['ask'],
-                                  risk=default_chance(f, f['last']))), 'application/json')
+                                  details=d, curve=curve(f))), 'application/json')
 
     def log_message(self, *a):
         pass

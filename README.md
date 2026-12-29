@@ -7,6 +7,7 @@ Team ID: TB-147
 ```bash
 pip install -r requirements.txt          # installs nothing: standard library only
 python run.py --input borrowers.jsonl --output offers.csv
+python run.py --input borrowers.jsonl --output offers.csv --details details.jsonl   # optional: working behind each decision
 python -m unittest discover tests        # optional checks
 python demo/app.py                       # optional live demo at http://localhost:8000
 ```
@@ -14,9 +15,9 @@ python demo/app.py                       # optional live demo at http://localhos
 ## What we built
 
 1. **Risk model** (`training/`, `models/risk_model.json`). Target: the new loan first defaults within 12 months. Trained on July 2009 to June 2011, tested on loans from July 2012 on.
-2. **Policy** (`second_loan/policy.py`). For each possible amount it works out the chance the borrower accepts and the chance they repay, averaged over 96 beliefs about repayment capacity, and picks the amount with the best expected value. Expected loss is held under 4% on every offer, as the policy estimates it. It never offers more than was asked.
-3. **Simulator** (`simulator/`). Six worlds, five policies including one that learns from outcomes, and a demonstration of selection bias. Limits are in `report/memo.pdf`.
-4. **Explanations** (`second_loan/explain.py`). Three sentences in each language. The reason comes from rerunning the policy with one fact changed at a time.
+2. **Policy** (`second_loan/policy.py`). For each possible amount it works out the chance the borrower accepts and the chance they repay, averaged over 96 beliefs about repayment capacity, and picks the amount with the best expected value. It leans towards the gloomiest beliefs when the borrower's record is short. Expected loss is held under 4% on every offer, as the policy estimates it. It never offers more than was asked.
+3. **Simulator** (`simulator/`). Six worlds, five policies including one that learns from outcomes, a stress test in 120 random markets, and a demonstration of selection bias. Limits are in `report/memo.pdf`.
+4. **Explanations** (`second_loan/explain.py`). Three sentences in each language. The reason comes from rerunning the policy with one fact changed at a time, and the demo shows those results.
 5. **Fairness check** (`fairness/check.py`). Gender and region are generated separately and never reach the policy.
 
 ## Rebuild the results
@@ -26,6 +27,7 @@ pip install -r training/requirements.txt
 python training/train.py prosperLoanData.csv
 python training/world_weights.py
 python simulator/compare.py
+python simulator/stress.py
 python fairness/check.py
 python testcases/make_cases.py
 ```

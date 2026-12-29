@@ -8,6 +8,10 @@ label.c{display:flex;gap:8px;align-items:center}label.c input{width:auto}
 .b{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}.b button{width:auto;cursor:pointer}.b button.on{background:#0b6e4f;color:#fff;border-color:#0b6e4f}
 #amt{font-size:46px;font-weight:700;line-height:1.1}.r{background:#fff;border-radius:10px;padding:24px}
 .r p{margin:16px 0;font-size:19px}.n{color:#55645e;font-size:15px!important;border-top:1px solid #dde3df;padding-top:14px}
+.o{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:28px}@media(max-width:800px){.o{grid-template-columns:1fr}}.o h2{font-size:17px;margin:0 0 4px}.o p{margin:0 0 10px;font-size:15px;color:#55645e}
+table{border-collapse:collapse;width:100%;font-size:16px}td{padding:8px 0;border-bottom:1px solid #dde3df}td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#c{position:relative}#c svg{width:100%;display:block;overflow:visible}#c text{font-size:12px;fill:#55645e}#tip{position:absolute;top:0;background:#1c2b26;color:#fff;font-size:13px;padding:4px 8px;border-radius:4px;pointer-events:none;display:none;white-space:nowrap}
+#rv{color:#1c2b26;font-weight:600}
 </style><main><h1>The Second Loan</h1><p class="s">Every borrower here is invented. Pick one, or change the numbers.</p>
 <div class="b" id="b"></div><div class="g"><form id="f">
 <label>Last loan repaid (Rs)<input name="last" type="number" min="500" step="500"></label>
@@ -17,7 +21,9 @@ label.c{display:flex;gap:8px;align-items:center}label.c input{width:auto}
 <label>Asks for (Rs)<input name="ask" type="number" min="500" step="500"></label>
 <label>For how many months<input name="ten" type="number" min="1" max="24"></label>
 <label class="c"><input name="act" type="checkbox">Still repaying another loan</label></form>
-<div class="r"><div id="amt"></div><div id="ten"></div><p id="en"></p><p id="hi" lang="hi"></p><p class="n" id="n"></p></div></div></main>
+<div class="r"><div id="amt"></div><div id="ten"></div><p id="en"></p><p id="hi" lang="hi"></p><p class="n" id="n"></p></div></div>
+<div class="o"><div><h2>What would change this offer</h2><p>The policy rerun with one fact changed. For the loan officer, not a promise to the borrower.</p><table id="w"></table><p id="rv"></p></div>
+<div><h2>Chance the loan is not repaid, by amount</h2><p>Offers stop at 8%, where expected loss reaches 4% of the amount lent.</p><div id="c"><svg id="v" viewBox="0 0 460 230" role="img" aria-label="Chance the loan is not repaid at each amount"></svg><div id="tip"></div></div></div></div></main>
 <script>
 const P={'Asha: clean, big step':[5000,1,0,22000,15000,6,0],'Ravi: three good loans':[15000,3,1,38000,22000,6,0],'Meena: paid 18 days late':[3000,1,18,12000,10000,4,0],
 'Imran: loan still open':[8000,2,0,24000,20000,6,1],'Kavita: small income':[9000,1,0,12000,24000,3,0]},F=document.getElementById('f'),K=['last','n','late','inc','ask','ten','act'];
@@ -28,6 +34,17 @@ if(F.act.checked)h.push({amount:v('last'),tenure_months:6,disbursed_on:'2026-10-
 if(!v('last')||!v('ask')||!v('ten'))return;
 const r=await(await fetch('/',{method:'POST',body:JSON.stringify({case_id:'demo',profile:{age_band:'25-34',city_tier:2,months_on_app:12,declared_income:v('inc')},history:h,request:{amount:v('ask'),tenure_months:v('ten')}})})).json();
 $('amt').textContent=r.amount?rs(r.amount):'No loan now';$('ten').textContent=r.amount?`over ${r.tenure} months, about ${rs(r.amount/r.tenure)} a month before interest`:'';$('en').textContent=r.en;$('hi').textContent=r.hi;
-$('n').textContent=`The usual "double the last loan" rule would lend ${rs(r.ladder)}. Estimated chance of default on a loan like the last one: ${(100*r.risk).toFixed(1)}%.`}
-F.oninput=()=>{[...$('b').children].forEach(c=>c.classList.remove('on'));go()};$('b').children[0].click();
+$('n').textContent=`The usual "double the last loan" rule would lend ${rs(r.ladder)}. Estimated chance of default on a loan like the last one: ${(100*r.details.default_chance_like_last_loan).toFixed(1)}%.`;
+const L={late:'If every payment had been on time',active:'If the open loan were finished',income:'If monthly income were double',no_income:'If income were known (Rs 22,000)',record:'If the loans repaid had been twice as large',written_off:'If the unpaid loan were settled'},w=Object.entries(r.details.offer_if_changed);
+$('w').innerHTML=`<tr><td>Offer today</td><td>${r.amount?rs(r.amount):'No loan'}</td></tr>`+w.map(([k,x])=>`<tr><td>${L[k]}</td><td>${x?rs(x):'No loan'}</td></tr>`).join('');
+$('rv').textContent=r.details.needs_a_person?'Flagged for a person to review.':'';draw(r)}
+function draw(r){const X=x=>44+400*x/r.ask,top=Math.max(.2,Math.ceil(Math.max(...r.curve.map(c=>c[1]))*5)/5),Y=y=>200-185*y/top,p=r.curve;let g='';
+for(let i=0;i<=4;i++){const y=top*i/4;g+=`<line x1="44" x2="444" y1="${Y(y)}" y2="${Y(y)}" stroke="#e1e6e3"/><text x="38" y="${Y(y)+4}" text-anchor="end">${Math.round(100*y)}%</text>`}
+g+=`<line x1="44" x2="444" y1="${Y(.08)}" y2="${Y(.08)}" stroke="#55645e" stroke-dasharray="4 4"/><text x="444" y="${Y(.08)-5}" text-anchor="end">8% limit</text>`;
+g+=`<polyline fill="none" stroke="#0b6e4f" stroke-width="2" points="${p.map(c=>X(c[0])+','+Y(c[1])).join(' ')}"/><text x="44" y="220">Rs 0</text><text x="444" y="220" text-anchor="end">${rs(r.ask)} asked</text>`;
+if(r.amount){const q=r.details.chance_not_repaid,far=r.amount>.7*r.ask;g+=`<circle cx="${X(r.amount)}" cy="${Y(q)}" r="6" fill="#0b6e4f" stroke="#f4f6f3" stroke-width="2"/><text x="${X(r.amount)}" y="${Y(q)+22>198?Y(.08)-20:Y(q)+20}" text-anchor="${far?'end':'middle'}" style="fill:#1c2b26;font-weight:600">Offer</text>`}
+g+=`<line id="h" y1="15" y2="200" stroke="#55645e" visibility="hidden"/>`;$('v').innerHTML=g;
+$('c').onmousemove=e=>{const b=$('v').getBoundingClientRect(),u=(e.clientX-b.left)*460/b.width,c=p.reduce((a,d)=>Math.abs(X(d[0])-u)<Math.abs(X(a[0])-u)?d:a),t=$('tip');t.style.display='block';t.textContent=`${rs(c[0])}: ${(100*c[1]).toFixed(1)}%`;t.style.left=Math.min(b.width-130,X(c[0])*b.width/460+8)+'px';$('h').setAttribute('x1',X(c[0]));$('h').setAttribute('x2',X(c[0]));$('h').setAttribute('visibility','visible')};
+$('c').onmouseleave=()=>{$('tip').style.display='none';$('h').setAttribute('visibility','hidden')}}
+F.oninput=()=>{[...$('b').children].forEach(c=>c.classList.remove('on'));go()};$('b').children[+location.hash.slice(1)||0].click();
 </script></html>

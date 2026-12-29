@@ -1,16 +1,16 @@
 {
  "cautious_lender_default_rate": {
-  "Base case": 0.05277777777777778,
-  "Tight budgets": 0.37,
-  "Strong growers": 0.0330818340104469,
-  "Picky customers": 0.07267709291628335,
-  "Lateness means little": 0.12098895318253551,
-  "History misleads": 0.3640661938534279
+  "Base case": 0.052572706935123045,
+  "Tight budgets": 0.3685682326621924,
+  "Strong growers": 0.03389830508474576,
+  "Picky customers": 0.07162790697674419,
+  "Lateness means little": 0.12175754367390154,
+  "History misleads": 0.3619047619047619
  },
  "policies": {
   "Base case": {
    "Decline everyone": {
-    "score": 76.10525968831891,
+    "score": 75.91170517096964,
     "profit_per_100": 0.0,
     "expected_loss": 0.0,
     "offered": 0.0,
@@ -19,42 +19,42 @@
    },
    "Fixed ladder": {
     "score": 0,
-    "profit_per_100": -234743.33333333334,
-    "expected_loss": 0.21752832242544784,
+    "profit_per_100": -233722.77777777778,
+    "expected_loss": 0.21678022514592377,
     "offered": 1.0,
     "accepted": 0.8665555555555555,
-    "defaulted": 0.29444444444444445
+    "defaulted": 0.29344444444444445
    },
    "Risk-based grades": {
-    "score": 66.50165768465213,
-    "profit_per_100": -29621.88888888889,
-    "expected_loss": 0.10223308726891928,
-    "offered": 0.5713333333333334,
-    "accepted": 0.3685555555555556,
-    "defaulted": 0.03988888888888889
+    "score": 65.34266285430942,
+    "profit_per_100": -32540.777777777777,
+    "expected_loss": 0.1067015870605908,
+    "offered": 0.5742222222222222,
+    "accepted": 0.37155555555555553,
+    "defaulted": 0.043333333333333335
    },
    "Value-based (shipped)": {
-    "score": 79.84975200922331,
-    "profit_per_100": 11549.722222222223,
-    "expected_loss": 0.02005445694917441,
-    "offered": 0.7956666666666666,
-    "accepted": 0.4517777777777778,
-    "defaulted": 0.01888888888888889,
-    "second_half_profit_per_100": 10938.444444444445
+    "score": 79.00191953125761,
+    "profit_per_100": 9514.388888888889,
+    "expected_loss": 0.01571876587633552,
+    "offered": 0.7852222222222223,
+    "accepted": 0.35833333333333334,
+    "defaulted": 0.012,
+    "second_half_profit_per_100": 9014.333333333334
    },
    "Value-based, learning": {
-    "score": 79.1612819908282,
-    "profit_per_100": 9426.166666666666,
-    "expected_loss": 0.02622557208323568,
-    "offered": 0.7958888888888889,
-    "accepted": 0.4686666666666667,
-    "defaulted": 0.023444444444444445,
-    "second_half_profit_per_100": 9453.222222222223
+    "score": 78.70137701737538,
+    "profit_per_100": 8589.055555555555,
+    "expected_loss": 0.025482087791846072,
+    "offered": 0.7855555555555556,
+    "accepted": 0.4256666666666667,
+    "defaulted": 0.02022222222222222,
+    "second_half_profit_per_100": 8217.333333333334
    }
   },
   "Tight budgets": {
    "Decline everyone": {
-    "score": 94.78194161153947,
+    "score": 94.7170516544785,
     "profit_per_100": 0.0,
     "expected_loss": 0.0,
     "offered": 0.0,
@@ -63,42 +63,42 @@
    },
    "Fixed ladder": {
     "score": 0,
-    "profit_per_100": -497499.72222222225,
-    "expected_loss": 0.4101364941563299,
+    "profit_per_100": -495840.55555555556,
+    "expected_loss": 0.40892027612404974,
     "offered": 1.0,
     "accepted": 0.8665555555555555,
-    "defaulted": 0.6357777777777778
+    "defaulted": 0.6342222222222222
    },
    "Risk-based grades": {
-    "score": 68.87905447048723,
-    "profit_per_100": -135961.33333333334,
-    "expected_loss": 0.30606204009342797,
-    "offered": 0.5713333333333334,
-    "accepted": 0.3685555555555556,
-    "defaulted": 0.165
+    "score": 68.14498109347838,
+    "profit_per_100": -139103.88888888888,
+    "expected_loss": 0.30727071126723304,
+    "offered": 0.5742222222222222,
+    "accepted": 0.37155555555555553,
+    "defaulted": 0.167
    },
    "Value-based (shipped)": {
-    "score": 81.9124201669412,
-    "profit_per_100": -67550.66666666667,
-    "expected_loss": 0.19401161712410325,
-    "offered": 0.7956666666666666,
-    "accepted": 0.4517777777777778,
-    "defaulted": 0.16055555555555556,
-    "second_half_profit_per_100": -67870.44444444444
+    "score": 89.88626584550744,
+    "profit_per_100": -25289.0,
+    "expected_loss": 0.12449147977951709,
+    "offered": 0.7852222222222223,
+    "accepted": 0.35833333333333334,
+    "defaulted": 0.0758888888888889,
+    "second_half_profit_per_100": -25254.333333333332
    },
    "Value-based, learning": {
-    "score": 93.04022852674487,
-    "profit_per_100": -9142.055555555555,
-    "expected_loss": 0.10097609857482186,
-    "offered": 0.7915555555555556,
-    "accepted": 0.22377777777777777,
-    "defaulted": 0.031,
-    "second_half_profit_per_100": -1642.7777777777778
+    "score": 93.66694403943399,
+    "profit_per_100": -5497.277777777777,
+    "expected_loss": 0.07858047695502954,
+    "offered": 0.7825555555555556,
+    "accepted": 0.22566666666666665,
+    "defaulted": 0.025333333333333333,
+    "second_half_profit_per_100": -1796.2222222222222
    }
   },
   "Strong growers": {
    "Decline everyone": {
-    "score": 49.16277859342403,
+    "score": 48.3576252260495,
     "profit_per_100": 0.0,
     "expected_loss": 0.0,
     "offered": 0.0,
@@ -107,42 +107,42 @@
    },
    "Fixed ladder": {
     "score": 0,
-    "profit_per_100": -114186.94444444444,
-    "expected_loss": 0.13052425504791823,
+    "profit_per_100": -111226.11111111111,
+    "expected_loss": 0.1283184229096952,
     "offered": 1.0,
     "accepted": 0.8544444444444445,
-    "defaulted": 0.15888888888888889
+    "defaulted": 0.15566666666666668
    },
    "Risk-based grades": {
-    "score": 46.64539767418831,
-    "profit_per_100": -5846.944444444444,
-    "expected_loss": 0.05705975250899405,
-    "offered": 0.5713333333333334,
-    "accepted": 0.3557777777777778,
-    "defaulted": 0.022444444444444444
+    "score": 44.57960650056411,
+    "profit_per_100": -8689.722222222223,
+    "expected_loss": 0.06236634847991094,
+    "offered": 0.5742222222222222,
+    "accepted": 0.35877777777777775,
+    "defaulted": 0.02588888888888889
    },
    "Value-based (shipped)": {
-    "score": 54.77064553736258,
-    "profit_per_100": 13025.0,
-    "expected_loss": 0.015575057477709865,
-    "offered": 0.7956666666666666,
-    "accepted": 0.4335555555555556,
-    "defaulted": 0.014333333333333333,
-    "second_half_profit_per_100": 12062.888888888889
+    "score": 52.479304408819715,
+    "profit_per_100": 9480.166666666666,
+    "expected_loss": 0.014374839723041415,
+    "offered": 0.7852222222222223,
+    "accepted": 0.34055555555555556,
+    "defaulted": 0.010777777777777778,
+    "second_half_profit_per_100": 9000.111111111111
    },
    "Value-based, learning": {
-    "score": 56.65002843998207,
-    "profit_per_100": 17390.11111111111,
-    "expected_loss": 0.019785966982195785,
-    "offered": 0.7958888888888889,
-    "accepted": 0.555,
-    "defaulted": 0.022222222222222223,
-    "second_half_profit_per_100": 17212.555555555555
+    "score": 54.48723507191677,
+    "profit_per_100": 14098.555555555555,
+    "expected_loss": 0.01870344430942199,
+    "offered": 0.7857777777777778,
+    "accepted": 0.47155555555555556,
+    "defaulted": 0.017888888888888888,
+    "second_half_profit_per_100": 14139.333333333334
    }
   },
   "Picky customers": {
    "Decline everyone": {
-    "score": 76.44981556699388,
+    "score": 76.25213065054815,
     "profit_per_100": 0.0,
     "expected_loss": 0.0,
     "offered": 0.0,
@@ -151,42 +151,42 @@
    },
    "Fixed ladder": {
     "score": 0,
-    "profit_per_100": -203306.94444444444,
-    "expected_loss": 0.23187918522876916,
+    "profit_per_100": -202054.16666666666,
+    "expected_loss": 0.23073043624443138,
     "offered": 1.0,
     "accepted": 0.7228888888888889,
-    "defaulted": 0.25622222222222224
+    "defaulted": 0.2554444444444444
    },
    "Risk-based grades": {
-    "score": 66.51658831632523,
-    "profit_per_100": -26415.944444444445,
-    "expected_loss": 0.11728421731313124,
-    "offered": 0.5713333333333334,
-    "accepted": 0.25722222222222224,
-    "defaulted": 0.03166666666666667
+    "score": 64.85253696796633,
+    "profit_per_100": -30206.833333333332,
+    "expected_loss": 0.1254267233150294,
+    "offered": 0.5742222222222222,
+    "accepted": 0.25955555555555554,
+    "defaulted": 0.034555555555555555
    },
    "Value-based (shipped)": {
-    "score": 78.79827852778654,
-    "profit_per_100": 6245.388888888889,
-    "expected_loss": 0.023165938959866354,
-    "offered": 0.7956666666666666,
-    "accepted": 0.29044444444444445,
-    "defaulted": 0.013222222222222222,
-    "second_half_profit_per_100": 6270.777777777777
+    "score": 78.31298601370744,
+    "profit_per_100": 5460.888888888889,
+    "expected_loss": 0.015797578589634664,
+    "offered": 0.7852222222222223,
+    "accepted": 0.20577777777777778,
+    "defaulted": 0.0071111111111111115,
+    "second_half_profit_per_100": 5401.444444444444
    },
    "Value-based, learning": {
-    "score": 78.08411114404869,
-    "profit_per_100": 4346.166666666667,
-    "expected_loss": 0.030472390518483564,
-    "offered": 0.7956666666666666,
-    "accepted": 0.2936666666666667,
-    "defaulted": 0.016,
-    "second_half_profit_per_100": 5463.888888888889
+    "score": 77.83339308589483,
+    "profit_per_100": 4190.055555555556,
+    "expected_loss": 0.029806327340116213,
+    "offered": 0.7854444444444444,
+    "accepted": 0.2722222222222222,
+    "defaulted": 0.014444444444444444,
+    "second_half_profit_per_100": 5124.555555555556
    }
   },
   "Lateness means little": {
    "Decline everyone": {
-    "score": 79.19880842787458,
+    "score": 79.02035977340965,
     "profit_per_100": 0.0,
     "expected_loss": 0.0,
     "offered": 0.0,
@@ -195,42 +195,42 @@
    },
    "Fixed ladder": {
     "score": 0,
-    "profit_per_100": -278979.1666666667,
-    "expected_loss": 0.24486631226275396,
+    "profit_per_100": -277423.8888888889,
+    "expected_loss": 0.24375461387591785,
     "offered": 1.0,
     "accepted": 0.884,
-    "defaulted": 0.35088888888888886
+    "defaulted": 0.349
    },
    "Risk-based grades": {
-    "score": 61.61917669040653,
-    "profit_per_100": -61924.555555555555,
-    "expected_loss": 0.1588741216317558,
-    "offered": 0.5713333333333334,
-    "accepted": 0.3848888888888889,
-    "defaulted": 0.0811111111111111
+    "score": 60.259609185776796,
+    "profit_per_100": -65865.05555555556,
+    "expected_loss": 0.1639213263807673,
+    "offered": 0.5742222222222222,
+    "accepted": 0.38755555555555554,
+    "defaulted": 0.08488888888888889
    },
    "Value-based (shipped)": {
-    "score": 76.25331379974327,
-    "profit_per_100": -10375.555555555555,
-    "expected_loss": 0.06707371423478029,
-    "offered": 0.7956666666666666,
-    "accepted": 0.47555555555555556,
-    "defaulted": 0.06433333333333334,
-    "second_half_profit_per_100": -12120.0
+    "score": 78.9076121202224,
+    "profit_per_100": -395.8333333333333,
+    "expected_loss": 0.04659055035252026,
+    "offered": 0.7852222222222223,
+    "accepted": 0.3878888888888889,
+    "defaulted": 0.035333333333333335,
+    "second_half_profit_per_100": -330.44444444444446
    },
    "Value-based, learning": {
-    "score": 79.28465297307118,
-    "profit_per_100": 302.3888888888889,
-    "expected_loss": 0.044448285679424084,
-    "offered": 0.7955555555555556,
-    "accepted": 0.35444444444444445,
-    "defaulted": 0.028,
-    "second_half_profit_per_100": 1707.7777777777778
+    "score": 79.33133758119017,
+    "profit_per_100": 1091.7777777777778,
+    "expected_loss": 0.04135331441741733,
+    "offered": 0.7851111111111111,
+    "accepted": 0.324,
+    "defaulted": 0.023555555555555555,
+    "second_half_profit_per_100": 2140.222222222222
    }
   },
   "History misleads": {
    "Decline everyone": {
-    "score": 86.45285323321194,
+    "score": 86.38968446141685,
     "profit_per_100": 0.0,
     "expected_loss": 0.0,
     "offered": 0.0,
@@ -239,60 +239,60 @@
    },
    "Fixed ladder": {
     "score": 0,
-    "profit_per_100": -371616.3888888889,
-    "expected_loss": 0.3223883451815487,
+    "profit_per_100": -370791.3888888889,
+    "expected_loss": 0.3217735434892501,
     "offered": 1.0,
     "accepted": 0.8542222222222222,
-    "defaulted": 0.507
+    "defaulted": 0.5056666666666667
    },
    "Risk-based grades": {
-    "score": 60.74903632092694,
-    "profit_per_100": -110487.5,
-    "expected_loss": 0.2614283598207204,
-    "offered": 0.5713333333333334,
-    "accepted": 0.35755555555555557,
-    "defaulted": 0.15777777777777777
+    "score": 59.38206849490075,
+    "profit_per_100": -115918.83333333333,
+    "expected_loss": 0.2679442337060939,
+    "offered": 0.5742222222222222,
+    "accepted": 0.3592222222222222,
+    "defaulted": 0.16177777777777777
    },
    "Value-based (shipped)": {
-    "score": 70.50553327883526,
-    "profit_per_100": -68549.33333333333,
-    "expected_loss": 0.20389622129813778,
-    "offered": 0.7956666666666666,
-    "accepted": 0.42966666666666664,
-    "defaulted": 0.16933333333333334,
-    "second_half_profit_per_100": -72629.22222222222
+    "score": 76.5416090077032,
+    "profit_per_100": -42268.72222222222,
+    "expected_loss": 0.18273314756154682,
+    "offered": 0.7852222222222223,
+    "accepted": 0.3406666666666667,
+    "defaulted": 0.11555555555555555,
+    "second_half_profit_per_100": -45497.444444444445
    },
    "Value-based, learning": {
-    "score": 83.48172967873056,
-    "profit_per_100": -12771.333333333334,
-    "expected_loss": 0.1413643080707487,
-    "offered": 0.7946666666666666,
-    "accepted": 0.17733333333333334,
-    "defaulted": 0.042666666666666665,
-    "second_half_profit_per_100": -7123.111111111111
+    "score": 84.07177147880793,
+    "profit_per_100": -9948.666666666666,
+    "expected_loss": 0.12977965171088482,
+    "offered": 0.7838888888888889,
+    "accepted": 0.16366666666666665,
+    "defaulted": 0.035666666666666666,
+    "second_half_profit_per_100": -6366.0
    }
   }
  },
  "selection_bias": {
   "1.0": {
-   "in_the_books": 0.03458289334741288,
-   "n": 3788,
-   "true_for_everyone": 0.06068956247059614
+   "in_the_books": 0.03909691629955947,
+   "n": 3632,
+   "true_for_everyone": 0.06539712659257252
   },
   "1.5": {
-   "in_the_books": 0.0461750516884907,
-   "n": 4353,
-   "true_for_everyone": 0.12682303918274077
+   "in_the_books": 0.045979721763734965,
+   "n": 4241,
+   "true_for_everyone": 0.12849010571970723
   },
   "2.0": {
-   "in_the_books": 0.08350246448245868,
-   "n": 3449,
-   "true_for_everyone": 0.2838228375562874
+   "in_the_books": 0.08528476438276959,
+   "n": 3459,
+   "true_for_everyone": 0.28232583355923013
   },
   "2.5": {
-   "in_the_books": 0.1517817861856577,
-   "n": 2273,
-   "true_for_everyone": 0.5062168156462128
+   "in_the_books": 0.13791649093209615,
+   "n": 2371,
+   "true_for_everyone": 0.5004066142586067
   }
  }
 }

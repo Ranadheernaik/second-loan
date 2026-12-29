@@ -2,8 +2,9 @@
 
 The risk model says how likely this borrower is to fail at all. It cannot say how much more they could carry,
 because lenders gave bigger loans only to people they already trusted. So the policy keeps 96 different beliefs
-("worlds") about how repayment capacity grows, weights them by how well
-they explain the published default rate, averages over them, and picks the amount with the best expected value.
+("worlds") about how repayment capacity grows, weights them to match the published default
+rate, leans towards the gloomiest ones when the borrower's record is short, and picks the amount with the best
+expected value.
 """
 import itertools
 import json
@@ -15,6 +16,8 @@ GAIN, LOSS = 0.05, 0.50          # the published scoring rule
 EL_CAP = 0.04                    # expected loss at most 4% of the amount lent, on every single offer
 MIN_LOAN = 500
 FLOOR_SHARE = 0.5
+TAIL = 0.10
+CAUTION = (0.5, 0.25, 0.0)       # weight on the gloomiest tenth of beliefs after 1, 2, 3+ loans repaid on time
 
 GROWTH = (1.6, 2.2, 3.0, 4.0)    # typical capacity as a multiple of the largest loan repaid well
 SHARE = (0.12, 0.20, 0.30, 0.45) # typical share of monthly income free for the instalment
@@ -39,10 +42,12 @@ def grid(f):
     return sorted(x for x in pts if x >= min(MIN_LOAN, ask))
 
 
-def capacity_table(f, xs):
-    """fail[w][i] = chance that a loan of xs[i] is not repaid, in world w."""
-    # Part of the default chance is there whatever the amount (job loss, illness, unwillingness); the rest is
-    # overstretch, which the worlds below model through the amount. We cannot observe the split.
+def base_chance(f):
+    """Chance of not repaying whatever the amount. The rest is overstretch, which the worlds model through the amount.
+
+    Part of the default chance is there whatever the loan size (job loss, illness, unwillingness). We cannot observe
+    how much, so FLOOR_SHARE is an assumption.
+    """
     floor = FLOOR_SHARE * default_chance(f, f['last'])
     if f['active']:                          # two loans at once: outside what the training data can tell us
         floor = max(floor, 0.45)
@@ -50,39 +55,96 @@ def capacity_table(f, xs):
         floor = max(floor, 0.60)
     if f['late'] >= 30:
         floor = max(floor, 0.20)
-    table = []
-    for g, share, k, sd in WORLDS:
-        by_history = g * f['proven'] * math.exp(-k * max(0, f['late'] - 2) / 30)
-        by_income = share * f['income'] * min(f['tenure'], 12) if f['income'] > 0 else f['proven']
-        med = max(1.0, min(by_history, by_income) - 0.5 * f['owed'])
-        lm = math.log(med)
-        table.append([floor + (1 - floor) * phi((math.log(x) - lm) / sd) for x in xs])
-    return table
+    return floor
+
+
+def log_capacity(f):
+    """Log of the typical repayment capacity in each of the 48 growth/share/late combinations, in WORLDS order."""
+    slow = [f['proven'] * math.exp(-k * max(0, f['late'] - 2) / 30) for k in LATE]
+    months = min(f['tenure'], 12)
+    out = []
+    for g in GROWTH:
+        for share in SHARE:
+            by_income = share * f['income'] * months if f['income'] > 0 else f['proven']
+            for h in slow:
+                out.append(math.log(max(1.0, min(g * h, by_income) - 0.5 * f['owed'])))
+    return out
+
+
+def capacity_table(f, xs):
+    """fail[w][i] = chance that a loan of xs[i] is not repaid, in world w."""
+    floor = base_chance(f)
+    logs = [math.log(x) for x in xs]
+    return [[floor + (1 - floor) * phi((lx - lm) / sd) for lx in logs] for lm in log_capacity(f) for sd in NOISE]
+
+
+def accept_chance(f, x, acc):
+    if x >= f['ask']:
+        return 1.0
+    return sum(w * phi((x / f['ask'] - a) / ACCEPT_SD) for w, a in zip(acc, ACCEPT)) / sum(acc)
 
 
 def accept_table(f, xs):
     return [[1.0 if x >= f['ask'] else phi((x / f['ask'] - a) / ACCEPT_SD) for x in xs] for a in ACCEPT]
 
 
-def mix(table, weights):
-    s = sum(weights)
-    return [sum(w * row[i] for w, row in zip(weights, table)) / s for i in range(len(table[0]))]
+def worlds_for(f, w_cap):
+    """Worlds that agree about this borrower are merged, which usually leaves far fewer than 96 to evaluate."""
+    merged = {}
+    k = len(NOISE)
+    for i, lm in enumerate(log_capacity(f)):
+        for j, sd in enumerate(NOISE):
+            merged[lm, sd] = merged.get((lm, sd), 0.0) + w_cap[i * k + j]
+    s = sum(merged.values())
+    return [(lm, sd, w / s) for (lm, sd), w in merged.items() if w > 0]
 
 
-def choose_amount(f, w_cap=None, w_acc=None):
-    xs = grid(f)
-    fail = mix(capacity_table(f, xs), w_cap or WEIGHTS)
-    take = mix(accept_table(f, xs), w_acc or [1.0] * len(ACCEPT))
-    best = (0.0, 0.0, fail[0], 0.0)
-    for x, q, t in zip(xs, fail, take):
-        value = x * t * (GAIN * (1 - q) - LOSS * q)
-        if LOSS * q <= EL_CAP and value > best[1]:
-            best = (x, value, q, t)
-    # Close call: give the borrower what they asked for if that is safe and worth nearly as much.
-    full = xs[-1] * (GAIN * (1 - fail[-1]) - LOSS * fail[-1])
-    if LOSS * fail[-1] <= EL_CAP and full >= 0.9 * best[1]:
-        best = (xs[-1], full, fail[-1], 1.0)
-    return dict(amount=best[0], value=best[1], fail=best[2], take=best[3], xs=xs, fails=fail, takes=take)
+def caution_for(f):
+    """The longer the clean record, the less we need to fear the gloomiest beliefs about this person."""
+    return CAUTION[min(max(f['n_clean'], 1), len(CAUTION)) - 1]
+
+
+def fail_chance(floor, worlds, x, caution=0.0, tail=TAIL):
+    """(average over beliefs, cautious version). The cautious one gives extra weight to the gloomiest beliefs."""
+    lx = math.log(x)
+    rows = [(phi((lx - lm) / sd), w) for lm, sd, w in worlds]
+    mean = sum(q * w for q, w in rows)
+    left, worst = tail, 0.0
+    if caution > 0:
+        for q, w in sorted(rows, reverse=True):
+            t = min(w, left)
+            worst += q * t
+            left -= t
+            if left <= 1e-12:
+                break
+    up = lambda q: floor + (1 - floor) * q
+    return up(mean), up((1 - caution) * mean + caution * worst / tail)
+
+
+def choose_amount(f, w_cap=None, w_acc=None, caution=None, tail=TAIL):
+    caution = caution_for(f) if caution is None else caution
+    floor, worlds = base_chance(f), worlds_for(f, w_cap or WEIGHTS)
+    acc = w_acc or [1.0] * len(ACCEPT)
+    none = dict(amount=0.0, value=0.0, fail=floor, take=0.0)
+    best = none
+    if LOSS * floor > EL_CAP:
+        return none
+    for x in grid(f):
+        q, careful = fail_chance(floor, worlds, x, caution, tail)
+        if LOSS * q > EL_CAP:
+            break                            # the chance of failure only rises with the amount
+        t = accept_chance(f, x, acc)
+        value = x * t * (GAIN * (1 - careful) - LOSS * careful)
+        # The full request wins a close call: it is safe, and it is what the borrower asked for.
+        if value > best['value'] or (x == f['ask'] and value > 0 and value >= 0.9 * best['value']):
+            best = dict(amount=x, value=value, fail=q, take=t)
+    return best
+
+
+def curve(f, points=40):
+    """Chance of not being repaid at each amount up to the request, for charts."""
+    floor, worlds = base_chance(f), worlds_for(f, WEIGHTS)
+    return [(round(f['ask'] * i / points), fail_chance(floor, worlds, f['ask'] * i / points)[0]) for i in range(1, points + 1)]
 
 
 def choose_tenure(f, amount):
